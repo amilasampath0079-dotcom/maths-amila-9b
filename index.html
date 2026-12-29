@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 9 - සංඛ්‍යා රටා (General Term Quiz)</title>
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-soft: #fef3c7;
+      --red: #c8102e;
+      --navy: #0f172a;
+      --teal: #0f766e;
+    }
+    * { box-sizing: border-box; font-family: "Segoe UI", "Noto Sans Sinhala", sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, #134e4a, #0f172a 55%, #3b0764 100%);
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      color: var(--navy);
+    }
+    .shell {
+      width: 100%;
+      max-width: 860px;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 24px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(90deg, #0f172a, #115e59, #0f172a);
+      color: #fff;
+      padding: 22px 26px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+    .hero h1 { margin: 0; font-size: 1.65rem; }
+    .hero p { margin: 6px 0 0; color: var(--gold-soft); font-size: 0.96rem; }
+    .content { padding: 26px; }
+    .screen { display: none; }
+    .active { display: block; }
+    .field { margin-bottom: 16px; }
+    label { display: block; font-weight: 700; margin-bottom: 6px; }
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      font-size: 1.12rem;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16); }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      transition: transform 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold { background: linear-gradient(135deg, #eab308, #ca8a04); color: #111827; }
+    .btn-wa { background: linear-gradient(135deg, #16a34a, #15803d); }
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #f1f5f9;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+    .pattern-box {
+      background: linear-gradient(135deg, #fffbeb, #fef9c3);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+    .seq {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: 1px;
+      margin: 10px 0 14px;
+      word-spacing: 6px;
+    }
+    .hint { font-size: 0.92rem; color: #475569; margin-bottom: 12px; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .chip {
+      background: #e2e8f0;
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .stage {
+      min-height: 112px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .ok-banner {
+      width: 100%;
+      text-align: center;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #15803d;
+      animation: pop 0.45s ease;
+    }
+    .teacher-live {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      animation: slideLive 0.4s ease;
+    }
+    .teacher-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 3px solid var(--red);
+      object-fit: cover;
+      background: #fee2e2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: var(--red);
+      flex-shrink: 0;
+      box-shadow: 0 0 0 0 rgba(200, 16, 46, 0.65);
+      animation: pulseRing 1.1s infinite;
+    }
+    .teacher-msg strong { color: var(--red); font-size: 1.15rem; display: block; }
+    .teacher-ans { font-size: 1.28rem; font-weight: 900; color: #0f172a; margin-top: 3px; }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(200, 16, 46, 0.65); transform: scale(1); }
+      70% { box-shadow: 0 0 0 12px rgba(200, 16, 46, 0); transform: scale(1.06); }
+      100% { box-shadow: 0 0 0 0 rgba(200, 16, 46, 0); transform: scale(1); }
+    }
+    @keyframes slideLive {
+      from { opacity: 0; transform: translateX(-18px) scale(0.92); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes pop {
+      from { transform: scale(0.8); }
+      to { transform: scale(1); }
+    }
+
+    .cert {
+      background: radial-gradient(circle at top, #fffdf5, #fef3c7 55%, #fde68a 100%);
+      border: 10px double var(--gold);
+      outline: 3px solid #0f172a;
+      border-radius: 16px;
+      padding: 36px 28px;
+      text-align: center;
+    }
+    .cert-tag {
+      display: inline-block;
+      background: #0f172a;
+      color: var(--gold-soft);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      font-weight: 800;
+    }
+    .cert-title { font-family: Georgia, serif; font-size: 2.15rem; color: #78350f; margin: 14px 0 6px; }
+    .cert-name {
+      font-family: Georgia, serif;
+      font-size: 2rem;
+      border-bottom: 2px solid var(--gold);
+      display: inline-block;
+      padding: 4px 28px 8px;
+      margin: 10px 0 14px;
+      font-weight: 700;
+    }
+    .grade-pill {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: #fff;
+      border: 3px solid var(--red);
+      border-radius: 16px;
+      padding: 12px 30px;
+      margin: 12px 0 22px;
+    }
+    .grade-letter { font-size: 3.4rem; font-weight: 900; color: var(--red); line-height: 1; }
+    .cert-sigs { display: flex; justify-content: space-around; gap: 20px; flex-wrap: wrap; margin-top: 26px; }
+    .sig { border-top: 2px solid #78350f; min-width: 210px; padding-top: 6px; font-weight: 700; color: #451a03; }
+    .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .shell { border: none; box-shadow: none; }
+      .hero, .hud, .actions { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="hero">
+      <h1>Grade 9 Mathematics — සංඛ්‍යා රටා (සාධාරණ පදය)</h1>
+      <p>ප්‍රශ්න 15 • සජීවී ගුරු මඟපෙන්වීම • රන්වන් සහතිකය</p>
+    </div>
+
+    <div class="content">
+      <!-- Start -->
+      <div id="startScreen" class="screen active">
+        <div class="field">
+          <label for="studentName">දරුවාගේ නම (Student Full Name)</label>
+          <input type="text" id="studentName" placeholder="උදා: Nethmi Silva / නෙත්මි සිල්වා" />
+        </div>
+        <div class="field">
+          <label for="studentPhone">දුරකථන අංකය (Phone / WhatsApp)</label>
+          <input type="text" id="studentPhone" placeholder="උදා: 07XXXXXXXX" />
+        </div>
+        <button class="btn" onclick="startQuiz()">ප්‍රශ්න පත්‍රය ආරම්භ කරන්න</button>
+      </div>
+
+      <!-- Quiz -->
+      <div id="quizScreen" class="screen">
+        <div class="hud">
+          <span id="qInfo">ප්‍රශ්නය 1 / 15</span>
+          <span id="scoreInfo">ලකුණු: 0 / 15</span>
+        </div>
+
+        <div class="pattern-box">
+          <div style="font-weight:800; color:#92400e;">පහත සංඛ්‍යා රටාවේ සාධාරණ පදය ($T_n$) ලියන්න:</div>
+          <div id="seqText" class="seq"></div>
+          <div class="hint">ආකෘතිය: <code>3n + 1</code>, <code>5n - 2</code>, <code>n^2 + 1</code>, <code>2n^2</code></div>
+          <div class="chips">
+            <button class="chip" type="button" onclick="insertToken('n')">n</button>
+            <button class="chip" type="button" onclick="insertToken('^2')">^2</button>
+            <button class="chip" type="button" onclick="insertToken(' + ')">+</button>
+            <button class="chip" type="button" onclick="insertToken(' - ')">-</button>
+          </div>
+          <input type="text" id="ansInput" placeholder="සාධාරණ පදය ටයිප් කරන්න..." onkeydown="if(event.key==='Enter') checkAns()" />
+          <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" id="checkBtn" onclick="checkAns()">පරීක්ෂා කරන්න</button>
+            <button class="btn btn-gold" id="nextBtn" style="display:none;" onclick="nextQ()">ඊළඟ ප්‍රශ්නය →</button>
+          </div>
+        </div>
+
+        <div id="stage" class="stage">
+          <div style="color:#475569; font-weight:700;">පිළිතුර ටයිප් කර පරීක්ෂා කරන්න.</div>
+        </div>
+      </div>
+
+      <!-- Certificate -->
+      <div id="certScreen" class="screen">
+        <div class="cert">
+          <div class="cert-tag">Certificate of Achievement</div>
+          <div class="cert-title">Golden Mathematics Certificate</div>
+          <p style="color:#92400e; margin:0;">Awarded to</p>
+          <div class="cert-name" id="certName">Student</div>
+          <p style="color:#92400e; max-width:560px; margin:10px auto 16px;">
+            for completing the Grade 9 Online Assessment on <strong>Number Patterns & General Term ($T_n$)</strong>.
+          </p>
+
+          <div class="grade-pill">
+            <div class="grade-letter" id="certGrade">A</div>
+            <div id="certScore" style="font-weight:700; margin-top:4px;">15 / 15</div>
+          </div>
+
+          <div class="cert-sigs">
+            <div class="sig" id="certDate">Date</div>
+            <div class="sig">අමිල සම්පත්<br><span style="font-size:0.85rem;font-weight:500;">Mathematics Instructor</span></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-wa" onclick="sendWA()">WhatsApp වෙත ප්‍රතිඵල යවන්න</button>
+          <button class="btn btn-gold" onclick="window.print()">Print / Save PDF</button>
+          <button class="btn" onclick="location.reload()">නැවත උත්සාහ කරන්න</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TEACHER_WHATSAPP = "94718381690";
+    // ඔබේ ඡායාරූපය තිබේ නම් URL/filename මෙහි දමන්න (උදා: "amila.jpg")
+    const TEACHER_PHOTO_URL = "";
+
+    const patterns = [
+      { seq: "4, 7, 10, 13, ...", accepted: ["3n+1", "1+3n"], display: "3n + 1" },
+      { seq: "3, 8, 13, 18, ...", accepted: ["5n-2"], display: "5n - 2" },
+      { seq: "5, 9, 13, 17, ...", accepted: ["4n+1", "1+4n"], display: "4n + 1" },
+      { seq: "2, 6, 10, 14, ...", accepted: ["4n-2"], display: "4n - 2" },
+      { seq: "7, 12, 17, 22, ...", accepted: ["5n+2", "2+5n"], display: "5n + 2" },
+      { seq: "1, 4, 9, 16, ...", accepted: ["n^2"], display: "n^2" },
+      { seq: "2, 5, 10, 17, ...", accepted: ["n^2+1", "1+n^2"], display: "n^2 + 1" },
+      { seq: "0, 3, 8, 15, ...", accepted: ["n^2-1"], display: "n^2 - 1" },
+      { seq: "2, 8, 18, 32, ...", accepted: ["2n^2"], display: "2n^2" },
+      { seq: "3, 12, 27, 48, ...", accepted: ["3n^2"], display: "3n^2" },
+      { seq: "6, 11, 16, 21, ...", accepted: ["5n+1", "1+5n"], display: "5n + 1" },
+      { seq: "10, 13, 16, 19, ...", accepted: ["3n+7", "7+3n"], display: "3n + 7" },
+      { seq: "4, 9, 14, 19, ...", accepted: ["5n-1"], display: "5n - 1" },
+      { seq: "5, 12, 23, 38, ...", accepted: ["2n^2+3", "3+2n^2"], display: "2n^2 + 3" },
+      { seq: "8, 15, 22, 29, ...", accepted: ["7n+1", "1+7n"], display: "7n + 1" }
+    ];
+
+    let idx = 0;
+    let score = 0;
+    let studentName = "";
+    let studentPhone = "";
+    let logs = [];
+
+    function normalizeExpr(str) {
+      return str
+        .toLowerCase()
+        .replace(/t_?n\s*=\s*/g, "")
+        .replace(/²/g, "^2")
+        .replace(/[×*·]/g, "")
+        .replace(/\s+/g, "");
+    }
+
+    function playMelody(ok) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = ok ? [523.25, 659.25, 783.99, 1046.5] : [392.0, 349.23, 293.66];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = ok ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.12);
+          gain.gain.setValueAtTime(0.16, ctx.currentTime + i * 0.12);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.12);
+          osc.stop(ctx.currentTime + i * 0.12 + 0.18);
+        });
+      } catch (e) {}
+    }
+
+    function insertToken(tok) {
+      const inp = document.getElementById("ansInput");
+      inp.value += tok;
+      inp.focus();
+    }
+
+    function startQuiz() {
+      studentName = document.getElementById("studentName").value.trim() || "Student";
+      studentPhone = document.getElementById("studentPhone").value.trim() || "N/A";
+      document.getElementById("startScreen").classList.remove("active");
+      document.getElementById("quizScreen").classList.add("active");
+      renderQ();
+    }
+
+    function renderQ() {
+      const item = patterns[idx];
+      document.getElementById("qInfo").textContent = `ප්‍රශ්නය ${idx + 1} / ${patterns.length}`;
+      document.getElementById("scoreInfo").textContent = `ලකුණු: ${score} / ${patterns.length}`;
+      document.getElementById("seqText").textContent = item.seq;
+      const inp = document.getElementById("ansInput");
+      inp.value = "";
+      inp.disabled = false;
+      inp.focus();
+      document.getElementById("checkBtn").style.display = "inline-block";
+      document.getElementById("nextBtn").style.display = "none";
+      document.getElementById("stage").innerHTML = `<div style="color:#475569; font-weight:700;">පිළිතුර ටයිප් කර පරීක්ෂා කරන්න.</div>`;
+    }
+
+    function checkAns() {
+      const raw = document.getElementById("ansInput").value.trim();
+      if (!raw) return;
+      const norm = normalizeExpr(raw);
+      const item = patterns[idx];
+      const ok = item.accepted.includes(norm);
+
+      document.getElementById("ansInput").disabled = true;
+      document.getElementById("checkBtn").style.display = "none";
+      document.getElementById("nextBtn").style.display = "inline-block";
+
+      if (ok) {
+        score++;
+        playMelody(true);
+        document.getElementById("stage").innerHTML = `<div class="ok-banner">🎉 විශිෂ්ටයි! නිවැරදියි (${item.display})</div>`;
+        logs.push(`Q${idx + 1}: ✅ ${raw}`);
+      } else {
+        playMelody(false);
+        const avatarHtml = TEACHER_PHOTO_URL
+          ? `<img src="${TEACHER_PHOTO_URL}" alt="අමිල සම්පත්" class="teacher-avatar" />`
+          : `<div class="teacher-avatar">අමිල</div>`;
+        document.getElementById("stage").innerHTML = `
+          <div class="teacher-live">
+            ${avatarHtml}
+            <div class="teacher-msg">
+              <strong>අමිල සම්පත් (සජීවී මඟපෙන්වීම):</strong>
+              <div class="teacher-ans">නිවැරදි සාධාරණ පදය: Tₙ = ${item.display}</div>
+            </div>
+          </div>`;
+        logs.push(`Q${idx + 1}: ❌ ${raw} → ${item.display}`);
+      }
+      document.getElementById("scoreInfo").textContent = `ලකුණු: ${score} / ${patterns.length}`;
+    }
+
+    function nextQ() {
+      idx++;
+      if (idx < patterns.length) renderQ();
+      else showCert();
+    }
+
+    function gradeFromScore(s) {
+      if (s >= 12) return "A";
+      if (s >= 9) return "B";
+      if (s >= 6) return "C";
+      return "D";
+    }
+
+    function showCert() {
+      document.getElementById("quizScreen").classList.remove("active");
+      document.getElementById("certScreen").classList.add("active");
+      const g = gradeFromScore(score);
+      document.getElementById("certName").textContent = studentName;
+      document.getElementById("certGrade").textContent = g;
+      document.getElementById("certScore").textContent = `${score} / ${patterns.length} Marks`;
+      document.getElementById("certDate").textContent = new Date().toLocaleDateString("en-GB");
+    }
+
+    function sendWA() {
+      const g = gradeFromScore(score);
+      const text =
+        `*Grade 9 Number Patterns Quiz*\n` +
+        `Student: ${studentName}\n` +
+        `Phone: ${studentPhone}\n` +
+        `Score: ${score} / ${patterns.length}\n` +
+        `Grade: ${g}\n` +
+        `${logs.join("\n")}`;
+      window.open(`https://wa.me/${TEACHER_WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+  </script>
+</body>
+</html>
